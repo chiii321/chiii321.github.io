@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>
+<title>FocusGuard — gwen.exe</title>
+<meta name="description" content="A phone alert demo and a speed test for three object detectors.">
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="project-navigation.js"></script>
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="vision.css">
+<script defer src="focusguard.js"></script>
+</head>
+<body>
+<a class="skip" href="#project">Skip to project</a>
+<header>
+  <a class="logo" href="index.html#home">gwen.exe</a>
+  <nav><a href="index.html#projects">projects</a><a href="index.html#about">about</a><a href="index.html#contact">contact</a></nav>
+</header>
+<main id="project">
+  <a href="index.html#projects">← Back to projects</a>
+  <div class="intro-row">
+    <div>
+      <h1>FocusGuard</h1>
+      <p>A phone alert demo and a speed test for three object detectors.</p>
+    </div>
+    <a class="button" href="https://github.com/10yukine/focusguard-cv-benchmark">View on GitHub ↗</a>
+  </div>
+  <figure>
+    <figcaption>How fast is each detector?</figcaption>
+    <div class="switch" role="group" aria-label="Compare detectors by" hidden>
+      <button aria-pressed="true">Frame time</button>
+      <button aria-pressed="false">Frame rate</button>
+    </div>
+    <div class="experiment">
+      <svg class="camera" viewBox="0 0 340 230" aria-hidden="true" fill="none" stroke="#39224b" stroke-width="5" stroke-linejoin="round">
+        <path fill="#b4497b" d="M16 76H200V184H16Z"/>
+        <path fill="#ffa8d0" d="M16 65H55L70 42H130L145 65H200V174H16Z"/>
+        <path d="M24 77H60L76 54H122L138 77H185" stroke="#ffcaeb"/>
+        <rect x="165" y="87" width="22" height="13" rx="3" fill="#e1edab"/>
+        <circle cx="101" cy="118" r="46" fill="#fff3cd"/>
+        <circle cx="101" cy="118" r="34" fill="#6b497a"/>
+        <circle cx="101" cy="118" r="19" fill="#39224b"/>
+        <circle cx="89" cy="106" r="9" fill="white" stroke="none"/>
+        <path d="M32 97v54m9-54v54" stroke="#b4497b" stroke-width="4"/>
+        <rect x="239" y="54" width="67" height="127" rx="10" fill="#fff3cd"/>
+        <path d="M248 72H297V161H248Z" fill="#e1edab"/>
+        <path d="M265 63h15m-13 108h11" stroke-linecap="round"/>
+        <path stroke="#b4497b" d="M223 61V37h24m50 0h25v24m0 110v26h-25m-50 0h-24v-26"/>
+        <path class="scan" stroke="#c82c70" d="M228 116H317"/>
+      </svg>
+      <div class="comparison">
+        <p id="metric" aria-live="polite">Mean time per frame · Shorter is faster</p>
+        <div class="result">
+          <strong>YOLOv8n</strong>
+          <span><span class="time">111.8 ms</span><span class="separator"> · </span><span class="rate">8.9 FPS</span></span>
+          <div class="track" aria-hidden="true"><div style="--time:111.8;--rate:8.9"></div></div>
+        </div>
+        <div class="result">
+          <strong>SSD300-VGG16</strong>
+          <span><span class="time">860.9 ms</span><span class="separator"> · </span><span class="rate">1.2 FPS</span></span>
+          <div class="track" aria-hidden="true"><div style="--time:860.9;--rate:1.2"></div></div>
+        </div>
+        <div class="result">
+          <strong>Faster R-CNN R50-FPN v2</strong>
+          <span><span class="time">6,019.3 ms</span><span class="separator"> · </span><span class="rate">0.2 FPS</span></span>
+          <div class="track" aria-hidden="true"><div style="--time:6019.3;--rate:0.2"></div></div>
+        </div>
+        <p class="note">CPU sample · 10 frames from a 640 × 864 street scene</p>
+      </div>
+    </div>
+  </figure>
+  <section>
+    <h2>What it does</h2>
+    <div>
+      <p>FocusGuard shows an alert when it detects a phone in the camera feed. We wanted to know how much the choice of detector changes the wait between frames.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What we built</h2>
+    <div>
+      <p>We built the phone alert demo and a separate benchmark with <a href="https://github.com/10yukine">@10yukine</a> using Python, PyTorch and OpenCV.</p>
+      <p>For the benchmark, we ran the same ten frames through all three detectors on a CPU. Frame time tells us how long one image took to process. Frame rate tells us how many images the detector could process in a second.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What we learned</h2>
+    <div>
+      <p>YOLOv8n took about 112 milliseconds per frame in this sample. Faster R-CNN took just over six seconds. That difference would be easy to notice in a live feed.</p>
+      <p>The street scene had no labels to check detections against. To judge phone detection accuracy, we’d need footage with phones marked so we could count missed phones and false alerts.</p>
+    </div>
+  </section>
+  <footer><a href="index.html#projects">← Back to projects</a><a href="hand-counter.html">Next project · Hand Gesture Counter →</a></footer>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+@import url("project.css");
+figure button{grid-area:1/2;font-size:16px;box-shadow:3px 3px;padding:10px 16px;border-width:2px}
+ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr) 1.45fr;list-style:none;margin:28px 0 0;padding:0}
+li{--dx:5cqw;--dy:0px;--height:min(17cqw,222px);position:relative;text-align:center;font-weight:700;line-height:1.35}
+li svg{display:block;width:76%;height:var(--height);margin:0 auto 12px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+li:last-child svg{width:88%}
+li:not(:last-child)::before,li:not(:last-child)::after{content:"";position:absolute;top:calc(var(--height)/2);left:calc(100% - 2.5cqw)}
+li:not(:last-child)::before{width:var(--dx);border-top:3px dashed var(--ink)}
+li:not(:last-child)::after{width:12px;height:12px;background:#f85592;border:2px solid var(--ink);margin:-6px 0 0 -8px;opacity:0}
+@media(max-width:960px){
+  li{font-size:16px}
+}
+@media(max-width:740px){
+  ol{width:100%;margin:0;grid-template-columns:1fr;gap:32px}
+  li{--dx:0px;--dy:38px;display:grid;grid-template-columns:48% 1fr;align-items:center;text-align:left;gap:5%}
+  li svg,li:last-child svg{width:100%;height:auto;max-height:142px;margin:0}
+  li:not(:last-child) svg{width:76%;justify-self:center}
+  li:not(:last-child)::before,li:not(:last-child)::after{top:calc(100% - 3px);left:24%}
+  li:not(:last-child)::before{height:var(--dy);border-top:0;border-left:3px dashed var(--ink)}
+  li:not(:last-child)::after{margin:-8px 0 0 -6px}
+  figure button{align-self:center}
+}

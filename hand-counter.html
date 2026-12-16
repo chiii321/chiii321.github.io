@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>
+<title>Hand Gesture Counter — gwen.exe</title>
+<meta name="description" content="Counting raised fingers even when the hand turns upside down.">
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="project-navigation.js"></script>
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="vision.css">
+<script defer src="hand-counter.js"></script>
+</head>
+<body>
+<a class="skip" href="#project">Skip to project</a>
+<header>
+  <a class="logo" href="index.html#home">gwen.exe</a>
+  <nav><a href="index.html#projects">projects</a><a href="index.html#about">about</a><a href="index.html#contact">contact</a></nav>
+</header>
+<main id="project">
+  <a href="index.html#projects">← Back to projects</a>
+  <div class="intro-row">
+    <div>
+      <h1>Hand Gesture Counter</h1>
+      <p>Counting raised fingers even when the hand turns upside down.</p>
+    </div>
+    <a class="button" href="https://github.com/10yukine/computer-vision-lab/tree/main/hand-gestures">View on GitHub ↗</a>
+  </div>
+  <figure>
+    <figcaption>Turn the hand, keep the count</figcaption>
+    <div class="experiment">
+      <svg class="hand" viewBox="-160 -160 320 320" role="img" aria-label="Illustrated hand with three raised fingers and two direction arrows">
+        <circle r="155" fill="#fff3cd" stroke="#39224b" stroke-width="3"/>
+        <circle r="146" fill="none" stroke="#b4497b" stroke-width="7" stroke-dasharray="2 10.74"/>
+        <path d="M-133 0H133M0-133V133" stroke="#d996ab" stroke-width="2" stroke-dasharray="6 6"/>
+        <g class="pose" stroke="#39224b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#ffa8d0">
+          <path d="M-41 103V81Q-73 56-73 11V-14H65V20Q65 58 43 82V103Z"/>
+          <path d="M-73 0V-86a17 17 0 0 1 34 0V0M-39 0V-110a18 18 0 0 1 36 0V0"/>
+          <path class="ring" d="M-3 0V-92a17 17 0 0 1 34 0V0"/>
+          <path class="little" d="M31 0V-61a17 17 0 0 1 34 0V0" hidden="hidden"/>
+          <rect class="folded-ring" x="-3" y="-24" width="34" height="57" rx="16" hidden="hidden"/>
+          <rect class="folded-little" x="31" y="-17" width="34" height="55" rx="16"/>
+          <path fill="#ffcaeb" d="M-56 61Q-106 12-68 4L-35 12Q-14 21-36 39L-52 37"/>
+          <path stroke="#39224b" d="M-6 80L-21 1m-9 14 9-14 12 10"/>
+          <path stroke="#972054" d="M-21 1V-108m-10 12 10-12 10 12"/>
+          <g fill="#e1edab" stroke-width="3">
+            <circle cx="-6" cy="80" r="6"/><circle cx="-21" cy="1" r="6"/>
+          </g>
+        </g>
+      </svg>
+      <div class="settings">
+        <p class="note">Illustrated poses · No camera needed</p>
+        <p class="count"><strong>3</strong> raised fingers</p>
+        <div class="tools" hidden>
+          <div class="switch" role="group" aria-label="Choose a hand pose">
+            <button aria-pressed="false">Two</button>
+            <button aria-pressed="true">Three</button>
+            <button aria-pressed="false">Four</button>
+          </div>
+          <label for="angle">Rotate the hand <output for="angle">0°</output></label>
+          <input id="angle" type="range" min="0" max="180" step="5" value="0">
+        </div>
+        <p>The plum arrow points from the wrist to the middle knuckle. The berry arrow points to the fingertip. They turn together, so the angle between them stays the same.</p>
+      </div>
+    </div>
+  </figure>
+  <section>
+    <h2>What it does</h2>
+    <div>
+      <p>The webcam counter tracks raised fingers on up to four hands. Turn a hand upside down and an extended fingertip falls below its knuckle in the image. A rule that only checks which point is higher would count it as folded.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What we built</h2>
+    <div>
+      <p>We built the hand counter with <a href="https://github.com/10yukine">@10yukine</a> using Python, OpenCV and MediaPipe. MediaPipe locates 21 landmarks on each hand.</p>
+      <p>For each finger, we compare its direction with the direction of the palm using a dot product. A positive result means the finger points away from the wrist. For the thumb, we measure across the palm because it opens sideways.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Where it can miscount</h2>
+    <div>
+      <p>The calculation uses a flat image. When a finger points straight at the camera, its tip and knuckle can appear very close together. That makes its direction harder to measure, even when the finger is fully extended.</p>
+    </div>
+  </section>
+  <footer><a href="index.html#projects">← Back to projects</a><a href="index.html#about">About me →</a></footer>
+</main>
+</body>
+</html>

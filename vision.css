@@ -1,0 +1,45 @@
+h1{font-size:clamp(48px,6.35vw,86px);text-wrap:balance}
+figure{column-gap:20px}
+.experiment{grid-column:1/-1;display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:center;margin-top:32px;width:100%}
+.experiment svg{display:block;width:100%;max-width:380px;justify-self:center}
+.switch{display:flex;flex-wrap:wrap;gap:12px}
+.switch button{font-size:16px;box-shadow:3px 3px;padding:10px 16px;border-width:2px}
+.switch button[aria-pressed=true]{box-shadow:none;background:var(--pink)}
+.note{font-size:16px;line-height:1.45}
+#metric,.settings label{font-weight:700}
+.result{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:20px 0;font-variant-numeric:tabular-nums;line-height:1.35}
+.track{flex-basis:100%;background:#fff7d8;height:22px;border:2px solid;overflow:hidden}
+.track div{background:#f85592;height:100%;width:calc(100% * var(--time) / 6019.3);border-right:2px solid}
+.by-rate .track div{width:calc(100% * var(--rate) / 8.9)}
+.by-rate .time,.by-time .rate{display:none}
+.comparison:is(.by-rate,.by-time) .separator{display:none}
+.count{display:flex;align-items:center;gap:14px;font-size:22px;margin:4px 0 16px;font-weight:700}
+.count strong{font:64px/1 var(--pixel)}
+.settings{max-width:54ch}
+.settings label{display:flex;justify-content:space-between;margin-top:26px}
+.settings input{width:100%;height:36px;margin:0 0 12px;accent-color:var(--ink);cursor:pointer}
+input:focus-visible{outline:3px dashed #76205b;outline-offset:3px}
+.settings>p:last-child{margin-top:12px}
+@media(prefers-reduced-motion:no-preference){
+  .track div{transition:width .35s ease-out}
+  .camera.sweep .scan{animation:scan .6s ease-in-out}
+  @keyframes scan{25%{transform:translateY(-40px)}75%{transform:translateY(40px)}}
+}
+@media(max-width:960px){
+  .experiment{grid-template-columns:33% 1fr;gap:4%}
+  .switch button{padding:10px 12px}
+}
+@media(max-width:740px){
+  h1{font-size:clamp(42px,15vw,76px)}
+  .experiment{grid-template-columns:100%;gap:24px;margin:0}
+  .experiment svg{max-width:240px}
+  .experiment .camera{max-width:190px}
+  .experiment .hand{max-width:220px}
+  .result{font-size:16px;margin:16px 0}
+  .switch{gap:8px}
+  .switch button{padding:10px}
+  .count{margin:0 0 10px;font-size:20px}
+  .count strong{font-size:48px}
+  .settings label{margin-top:18px}
+}
+

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>
+<title>INUVAIR — gwen.exe</title>
+<meta name="description" content="Explore INUVAIR, a classroom air-conditioning prototype that links a web schedule to an ESP32 and an infrared transmitter.">
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="project-navigation.js"></script>
+<link rel="stylesheet" href="inuvair.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to project</a>
+<header>
+  <a class="logo" href="index.html#home">gwen.exe</a>
+  <nav><a href="index.html#projects">projects</a><a href="index.html#about">about</a><a href="index.html#contact">contact</a></nav>
+</header>
+<main id="project">
+  <a href="index.html#projects">← Back to projects</a>
+  <div class="intro-row">
+    <div>
+      <h1>INUVAIR</h1>
+      <p>A prototype for scheduling classroom air conditioning.</p>
+    </div>
+    <a class="button" href="https://github.com/chiii321/Aircon">View on GitHub ↗</a>
+  </div>
+
+  <figure>
+    <figcaption>Planned signal path</figcaption>
+    <ol>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 180 150">
+          <rect x="15" y="22" width="150" height="108" rx="11" fill="#b4497b"/>
+          <rect x="15" y="15" width="150" height="107" rx="11" fill="#fff7d8"/>
+          <path d="M15 42V26Q15 15 26 15H154Q165 15 165 26V42Z" fill="#ffa8d0"/>
+          <path d="M29 28h1m11 0h1m11 0h1" stroke-width="6"/>
+          <path d="M30 61h14m-14 19h14m-14 19h14M60 56v49m31-49v49m31-49v49" stroke="#cc94aa" stroke-width="3"/>
+          <rect x="60" y="55" width="61" height="12" rx="3" fill="#e1edab" stroke-width="3"/>
+          <rect x="91" y="74" width="57" height="12" rx="3" fill="#ffa8d0" stroke-width="3"/>
+          <rect x="60" y="93" width="31" height="12" rx="3" fill="#ffa8d0" stroke-width="3"/>
+        </svg>
+        <span>Dashboard schedule</span>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 180 150">
+          <rect x="25" y="31" width="130" height="95" rx="8" fill="#6b497a"/>
+          <rect x="25" y="24" width="130" height="95" rx="8" fill="#83b998"/>
+          <path d="M36 34h108M36 109h108" stroke-dasharray="1 11" stroke-width="6"/>
+          <rect x="14" y="55" width="29" height="33" rx="4" fill="#fff7d8"/>
+          <path d="M54 59h11m-11 12h11m-11 12h11" stroke="#fff3cd"/>
+          <rect x="77" y="46" width="62" height="51" rx="3" fill="#39224b"/>
+          <rect x="77" y="46" width="41" height="51" fill="#fff7d8"/>
+          <path d="M126 87V57h5v24" stroke="#ffa8d0" stroke-width="2"/>
+          <circle cx="59" cy="94" r="4" fill="#f85592" stroke-width="2"/>
+        </svg>
+        <span>ESP32 controller</span>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 180 150">
+          <path d="M19 66H58M19 84H58" stroke-width="6"/>
+          <path d="M51 51H78A24 24 0 0 1 78 99H51Z" fill="#f85592"/>
+          <path d="M66 62H79Q87 62 89 69" stroke="#fff7d8" stroke-width="5"/>
+          <rect x="43" y="46" width="14" height="58" rx="3" fill="#ffa8d0"/>
+          <path d="M113 54q16 21 0 42m15-55q28 34 0 68m15-81q41 47 0 94" stroke="#a72c63" stroke-width="6"/>
+        </svg>
+        <span>Infrared signal</span>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 320 190">
+          <rect x="13" y="32" width="294" height="112" rx="19" fill="#b4497b"/>
+          <rect x="13" y="23" width="294" height="111" rx="19" fill="#fff7d8"/>
+          <path d="M31 41H280" stroke="white" stroke-width="7"/>
+          <rect x="225" y="54" width="57" height="20" rx="6" fill="#39224b"/>
+          <path d="M235 64h20" stroke="#e1edab" stroke-dasharray="2 6"/>
+          <path d="M267 59h8v10h-8z" fill="#f85592" stroke="none"/>
+          <path d="M33 134V96H287V134Z" fill="#ffa8d0"/>
+          <path d="M34 109h252M34 122h252"/>
+          <path d="M107 154v9q0 15-16 15t-16-13m84-11v25m53-25v9q0 15 16 15t16-13" stroke-width="5"/>
+        </svg>
+        <span>Classroom AC</span>
+      </li>
+    </ol>
+    <button type="button" hidden>Trace the signal</button>
+  </figure>
+
+  <section>
+    <h2>What it does</h2>
+    <p>Instead of reaching for a remote before and after every class, staff can set cooling hours on a dashboard. The idea is for each classroom controller to switch the AC on when a class starts and off when it ends.</p>
+  </section>
+  <section>
+    <h2>What we built</h2>
+    <div>
+      <p>We deployed the web dashboard and the cloud service that shares schedules with the controllers.</p>
+      <p>We wrote the ESP32 firmware to save a schedule locally, read temperature and humidity from a DHT22 sensor, and send on and off commands through infrared LEDs. Saving the schedule on the board means the browser doesn’t need to stay open.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What we still need to test</h2>
+    <div>
+      <p>We still need to confirm that the board picks up a schedule and the AC actually responds at both scheduled times. We also need to check how the controller recovers after a restart without Wi-Fi.</p>
+      <p>Automatic temperature control and energy monitoring are planned for later.</p>
+    </div>
+  </section>
+  <footer><a href="index.html#projects">← Back to projects</a><a href="focusguard.html">Next project · FocusGuard →</a></footer>
+</main>
+<script>
+  const trace = document.querySelector('figure button');
+  const stages = document.querySelectorAll('li');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function updateMotion() {
+    trace.hidden = reduced.matches;
+    if (reduced.matches) document.querySelector('figure').getAnimations({subtree:true}).forEach(a => a.cancel());
+  }
+  trace.addEventListener('click', () => {
+    document.querySelector('figure').getAnimations({subtree:true}).forEach(a => a.cancel());
+    stages.forEach((stage, i) => {
+      stage.querySelector('svg').animate([
+        {filter:'none'}, {filter:'drop-shadow(0 0 9px #f85592)'}, {filter:'none'}
+      ], {duration:800, delay:i*500});
+      if (i < stages.length-1) stage.animate([
+        {transform:'translate(0,0)', opacity:0}, {opacity:1, offset:.15},
+        {opacity:1, offset:.85}, {transform:'translate(var(--dx),var(--dy))', opacity:0}
+      ], {pseudoElement:'::after', duration:500, delay:300+i*500});
+    });
+  });
+  if (Element.prototype.animate) {
+    updateMotion();
+    reduced.addEventListener('change', updateMotion);
+  }
+</script>
+</body>
+</html>
